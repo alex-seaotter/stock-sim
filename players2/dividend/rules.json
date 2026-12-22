@@ -1,0 +1,17 @@
+{
+ "targets": {
+  "00878": 0.49,
+  "2382": 0.48
+ },
+ "rebalance_band": 0.15,
+ "stop_loss_pct": 30,
+ "take_profit_pct": 50,
+ "take_profit_sell_frac": 0.3,
+ "risk_off": {
+  "vix_above": 35,
+  "index_drop_20d_pct": 15,
+  "action": "no_new_buys"
+ },
+ "min_trade_twd": 500,
+ "note": "存股隊：核心 00878(高股息ETF)約49%＋廣達2382(本益比~12、穩定配息)約48%，留約3%現金。存股長抱：再平衡區間放寬到15%、單筆至少500元，避免來回交易吃手續費；停損只設30%防災難，漲50%才賣30%鎖部分獲利；大盤恐慌時只停止新買進、不賣股。"
+}

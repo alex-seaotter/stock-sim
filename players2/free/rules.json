@@ -1,0 +1,14 @@
+{
+ "targets": {
+  "00631L": 0.97
+ },
+ "rebalance_band": 0.15,
+ "stop_loss_pct": 8,
+ "risk_off": {
+  "vix_above": 30,
+  "index_drop_20d_pct": 10,
+  "action": "sell_to_cash"
+ },
+ "min_trade_twd": 300,
+ "note": "自由隊：核心持有00631L(0050正2)約97%，用更高beta贏懶人隊；寬帶15%避免來回交易；跌破成本8%停損；VIX>30或台股20日跌>10%全部換現金（代替日記裡的大盤單日跌>3%減碼）；不碰美股（換匯+整股成本太高）"
+}

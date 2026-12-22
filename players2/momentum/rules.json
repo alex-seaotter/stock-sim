@@ -1,0 +1,12 @@
+{
+ "stop_loss_pct": 6,
+ "take_profit_pct": 10,
+ "take_profit_sell_frac": 0.5,
+ "risk_off": {
+  "vix_above": 30,
+  "index_drop_20d_pct": 10,
+  "action": "no_new_buys"
+ },
+ "min_trade_twd": 200,
+ "note": "動能策略：持有鴻海/廣達/文曄三檔強勢低本益比股。機器人只負責紀律：跌6%全賣停損、漲10%賣一半（各一次）。故意不設targets，避免停損後又被再平衡買回、也避免小額來回交易；換股由每日檢討手動決定。風險大時停止新買進。"
+}

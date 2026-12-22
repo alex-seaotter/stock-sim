@@ -1,0 +1,37 @@
+name: 比賽機器人（每小時）
+on:
+  schedule:
+    # 台北時間 = UTC+8。台股 09:00-13:30 → UTC 1-5 點；美股（冬令）22:30-05:00 → UTC 14-21 點。週一到週五。
+    - cron: "23 1-5,14-21 * * 1-5"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: bot
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 比賽結束了嗎
+        id: end
+        run: |
+          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -gt 20270105 ]; then echo "over=1" >> "$GITHUB_OUTPUT"; echo "比賽已結束"; fi
+      - name: 跑機器人
+        if: steps.end.outputs.over != '1'
+        run: python3 bot.py all
+      - name: 更新網頁
+        run: python3 build_site.py
+      - name: 存檔
+        run: |
+          git config user.name "stock-sim-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add players2 docs
+          git diff --cached --quiet && echo "沒有變化" && exit 0
+          git commit -m "機器人：$(TZ=Asia/Taipei date '+%m/%d %H:%M')"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1

@@ -1,0 +1,33 @@
+{
+ "dip_buy": {
+  "watch": [
+   "2330",
+   "2317",
+   "2454",
+   "2308",
+   "2882",
+   "2881",
+   "2891",
+   "2886",
+   "2412",
+   "3711",
+   "2303",
+   "0050"
+  ],
+  "drop_pct": 5,
+  "lookback_days": 5,
+  "budget_twd": 1000,
+  "take_profit_pct": 3.5,
+  "max_positions": 2
+ },
+ "take_profit_pct": 3.5,
+ "take_profit_sell_frac": 1.0,
+ "stop_loss_pct": 8,
+ "risk_off": {
+  "vix_above": 30,
+  "index_drop_20d_pct": 12,
+  "action": "no_new_buys"
+ },
+ "min_trade_twd": 400,
+ "note": "撿便宜隊：只做台股大型龍頭/金控/0050（美股整股太貴且換匯成本高，不碰）。比5日最高收盤跌5%以上→每檔買約1000元，最多同時2檔；反彈3.5%全賣獲利了結（扣掉約0.6%來回成本仍有賺），跌8%停損。VIX>30或台股20日跌>12%暫停買進。min_trade 400避免零碎交易。"
+}
