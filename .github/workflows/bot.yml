@@ -21,7 +21,8 @@ jobs:
       - name: 比賽結束了嗎
         id: end
         run: |
-          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -gt 20270105 ]; then echo "over=1" >> "$GITHUB_OUTPUT"; echo "比賽已結束"; fi
+          # 比到台北時間 1/6 清晨美股收盤；1/6 09:00 台股開盤起就不再交易
+          if [ "$(TZ=Asia/Taipei date +%Y%m%d%H%M)" -ge 202701060900 ]; then echo "over=1" >> "$GITHUB_OUTPUT"; echo "比賽已結束"; fi
       - name: 跑機器人
         if: steps.end.outputs.over != '1'
         run: python3 bot.py all
