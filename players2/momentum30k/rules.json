@@ -1,0 +1,29 @@
+{
+ "targets": {
+  "0050": 0.33,
+  "2382": 0.18,
+  "GOOGL": 0.34
+ },
+ "rebalance_band": 0.08,
+ "stop_loss_pct": 6,
+ "take_profit_pct": 10,
+ "take_profit_sell_frac": 0.5,
+ "dip_buy": {
+  "watch": [
+   "2330",
+   "2308"
+  ],
+  "drop_pct": 7,
+  "lookback_days": 10,
+  "budget_twd": 2500,
+  "take_profit_pct": 6,
+  "max_positions": 1
+ },
+ "risk_off": {
+  "vix_above": 30,
+  "index_drop_20d_pct": 10,
+  "action": "no_new_buys"
+ },
+ "min_trade_twd": 2000,
+ "note": "動能配置：0050 33%當核心貼近懶人隊；廣達(近月逆勢走強)18%；GOOGL 34%目標=實際買1股約32%（美股整股，設0.34才湊得到1股）。留約15%現金給台積電/台達電急跌撿便宜(跌7%買2500、漲6%賣)。跌6%停損、漲10%賣一半；band 8%與min_trade 2000避免來回交易；VIX>30或大盤20日跌10%就停止買進。"
+}

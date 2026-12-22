@@ -1,0 +1,30 @@
+{
+ "targets": {
+  "0050": 0.55,
+  "00631L": 0.2,
+  "VT": 0.15
+ },
+ "rebalance_band": 0.08,
+ "stop_loss_pct": 25,
+ "take_profit_pct": 60,
+ "take_profit_sell_frac": 0.3,
+ "dip_buy": {
+  "watch": [
+   "0050",
+   "00631L",
+   "2330"
+  ],
+  "drop_pct": 8,
+  "lookback_days": 10,
+  "budget_twd": 1500,
+  "take_profit_pct": 8,
+  "max_positions": 2
+ },
+ "risk_off": {
+  "vix_above": 35,
+  "index_drop_20d_pct": 15,
+  "action": "no_new_buys"
+ },
+ "min_trade_twd": 1500,
+ "note": "核心55%0050對標懶人隊，20%正2(00631L)拉高報酬，15%VT(1股)分散美股/全球，約10%現金給撿便宜。台股日波動大，停損放寬到25%只防災難；再平衡帶8%、最小交易1500元避免來回交易吃手續費；大跌(VIX>35或大盤20日跌15%)時暫停買進。"
+}

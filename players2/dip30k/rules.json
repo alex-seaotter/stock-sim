@@ -1,0 +1,36 @@
+{
+ "targets": {
+  "0050": 0.5
+ },
+ "rebalance_band": 0.1,
+ "stop_loss_pct": 12,
+ "dip_buy": {
+  "watch": [
+   "2330",
+   "2317",
+   "2454",
+   "2308",
+   "3711",
+   "2382",
+   "NVDA",
+   "TSM",
+   "AAPL",
+   "MSFT",
+   "GOOGL",
+   "AMZN",
+   "AVGO"
+  ],
+  "drop_pct": 6,
+  "lookback_days": 5,
+  "budget_twd": 4000,
+  "take_profit_pct": 5,
+  "max_positions": 3
+ },
+ "risk_off": {
+  "vix_above": 32,
+  "index_drop_20d_pct": 12,
+  "action": "no_new_buys"
+ },
+ "min_trade_twd": 1000,
+ "note": "核心一半放0050跟懶人隊同步不落後（寬band 10%避免來回交易）；另一半現金當子彈，好公司5天內從高點跌6%以上就用4000元撿便宜，最多同時3檔，反彈5%全賣。停損12%，VIX>32或大盤20天跌12%就暫停買進。"
+}

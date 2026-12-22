@@ -17,7 +17,7 @@
 import json, os, sys, math, importlib.util, datetime, urllib.request, urllib.parse
 D = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("live2", os.path.join(D, "live2.py")); L = importlib.util.module_from_spec(spec); spec.loader.exec_module(L)
-TEAMS = ["momentum", "dividend", "dip", "etf", "free"]
+TEAMS = list(json.load(open(os.path.join(D, "players", "players.json"))))
 
 def daily_closes(code, days=30):
     r = L.chart(L.sym(code), "3mo", "1d")
@@ -43,6 +43,12 @@ def run(team):
     if not os.path.exists(rp): return f"{team}: 沒有規則，跳過"
     R = json.load(open(rp)); log = []
     s = L.load(team)
+    if s.get("active_from") and L.stamp() < s["active_from"]: return f"{team}: 還沒開始（{s['active_from']} 起）"
+    b0 = s["bench"]
+    if not b0.get("shares") and market_open("0050"):   # 懶人隊：開始後第一次台股開盤，把錢全部買 0050
+        p = L.quote("0050")["price"]; n = int(b0["cash"] // p)
+        while n > 0 and p * n + L.fee(p * n) > b0["cash"]: n -= 1
+        b0.update(shares=n, cash=b0["cash"] - p * n - L.fee(p * n), buy_price=p, buy_date=L.stamp()); L.save(team, s)
     L.prefetch(list(s["holdings"]) + list((R.get("targets") or {}).keys()) + ((R.get("dip_buy") or {}).get("watch") or []) + ["TWD=X", "0050", "SPY", "^VIX"])
     fx = L.usdtwd(); mt = R.get("min_trade_twd", 100)
     to_twd = lambda code, px: px * (fx if not L.is_tw(code) else 1)

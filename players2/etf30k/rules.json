@@ -1,0 +1,28 @@
+{
+ "targets": {
+  "0050": 0.5,
+  "00878": 0.15,
+  "0056": 0.1,
+  "SCHB": 0.15
+ },
+ "rebalance_band": 0.07,
+ "stop_loss_pct": 30,
+ "dip_buy": {
+  "watch": [
+   "0050",
+   "006208"
+  ],
+  "drop_pct": 8,
+  "lookback_days": 10,
+  "budget_twd": 1500,
+  "take_profit_pct": 8,
+  "max_positions": 2
+ },
+ "risk_off": {
+  "vix_above": 35,
+  "index_drop_20d_pct": 15,
+  "action": "no_new_buys"
+ },
+ "min_trade_twd": 1000,
+ "note": "分散ETF：0050 50%、00878 15%、0056 10%、美股SCHB 15%（每股約930台幣，整股好買），留約10%現金給撿便宜。偏離超過7個百分點才再平衡、單筆<1000不做，避免來回交易。停損放寬到30%只防極端崩盤；不設停利以免賣掉長期部位；0050/006208十天內跌8%用1500元撿便宜、漲8%出場；VIX>35或大盤20天跌15%暫停新買。"
+}

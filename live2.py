@@ -150,6 +150,7 @@ def _old_world():
 
 def trade(team, side, code, n, reason):
     s = load(team); n = int(n); q = quote(code)
+    if s.get("active_from") and stamp() < s["active_from"]: sys.exit(f"這一隊 {s['active_from']} 才開始，現在還不能交易")
     if n <= 0: sys.exit("股數要大於 0")
     if not q or not q["price"]: sys.exit(f"{code} 查不到報價")
     if not q["open_now"]: sys.exit(f"{code} 的市場現在沒有開盤，不能交易")
