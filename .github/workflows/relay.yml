@@ -1,0 +1,34 @@
+name: 接力（開盤時每小時叫機器人）
+# GitHub 的 schedule 不可靠，所以開盤時由外面啟動一次，這裡每小時叫一次 bot.yml，收盤就停。
+on:
+  workflow_dispatch: {}
+permissions:
+  actions: write
+concurrency:
+  group: relay
+  cancel-in-progress: false
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TZ: Asia/Taipei
+    steps:
+      - name: 每小時叫一次，收盤就停
+        run: |
+          is_open() {   # 台股 09:00-13:29；美股（冬令）22:30-04:59；1/6 09:00 後比賽結束
+            [ "$(date +%Y%m%d%H%M)" -lt 202701060900 ] || return 1
+            local t=$((10#$(date +%H%M)))
+            { [ $t -ge 900 ] && [ $t -lt 1330 ]; } || [ $t -ge 2230 ] || [ $t -lt 500 ]
+          }
+          start=$(date +%s)
+          while is_open; do
+            if [ $(( $(date +%s) - start )) -gt 17000 ]; then   # 單次工作有 6 小時上限，快到就換下一棒
+              gh workflow run relay.yml --ref main && echo "交給下一棒"; exit
+            fi
+            gh workflow run bot.yml --ref main -f auto=1 && echo "$(date '+%m/%d %H:%M') 叫了機器人" || echo "::warning::這次沒叫到機器人"
+            sleep 3600
+          done
+          echo "收盤了，停止"
