@@ -2,7 +2,8 @@ name: 比賽機器人（每小時）
 on:
   schedule:
     # 台北時間 = UTC+8。台股 09:00-13:30 → UTC 1-5 點；美股（冬令）22:30-05:00 → UTC 14-21 點。週一到週五。
-    - cron: "23 1-5,14-21 * * 1-5"
+    # 每小時排兩次（23 分和 53 分）：GitHub 有時會漏掉排程，第二次當備用；45 分鐘內跑過就跳過。
+    - cron: "23,53 1-5,14-21 * * 1-5"
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -23,12 +24,16 @@ jobs:
         run: |
           # 比到台北時間 1/6 清晨美股收盤；1/6 09:00 台股開盤起就不再交易
           if [ "$(TZ=Asia/Taipei date +%Y%m%d%H%M)" -ge 202701060900 ]; then echo "over=1" >> "$GITHUB_OUTPUT"; echo "比賽已結束"; fi
+          last=$(cat players2/last_run.txt 2>/dev/null || echo 0)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ $(( $(date +%s) - last )) -lt 2700 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "45 分鐘內跑過了，這次跳過"; fi
       - name: 跑機器人
-        if: steps.end.outputs.over != '1'
-        run: python3 bot.py all
+        if: steps.end.outputs.over != '1' && steps.end.outputs.skip != '1'
+        run: python3 bot.py all && date +%s > players2/last_run.txt
       - name: 更新網頁
+        if: steps.end.outputs.skip != '1'
         run: python3 build_site.py
       - name: 存檔
+        if: steps.end.outputs.skip != '1'
         run: |
           git config user.name "stock-sim-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

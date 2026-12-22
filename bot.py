@@ -4,7 +4,7 @@
 {
   "targets": {"0050": 0.6, "00878": 0.2},     目標比例（佔總資產），偏離超過 rebalance_band 就調回來
   "rebalance_band": 0.07,
-  "stop_loss_pct": 8,                           任一持股比平均成本跌超過這個 % → 全部賣掉
+  "stop_loss_pct": 8,                           任一持股比平均成本跌超過這個 % → 全部賣掉（18 小時內不會買回）
   "take_profit_pct": 10, "take_profit_sell_frac": 0.5,   漲超過這個 % → 賣掉這個比例（每筆持股只做一次）
   "dip_buy": {"watch": ["2330","NVDA"], "drop_pct": 5, "lookback_days": 5,
               "budget_twd": 1000, "take_profit_pct": 5, "max_positions": 2},
@@ -34,6 +34,13 @@ def try_trade(team, side, code, n, reason, log):
         L.trade(team, side, code, n, "[機器人] " + reason); log.append(f"{'買' if side=='buy' else '賣'} {code} {n} 股：{reason}"); return True
     except SystemExit as e:
         log.append(f"沒成交 {side} {code} {n}：{e}"); return False
+
+COOLDOWN_H = 18   # 停損賣掉後，這麼多小時內不買回（剛好擋住同一個交易時段，台股、美股下一個交易日又能買）
+def mark_stopped(team, code):
+    s = L.load(team); s.setdefault("stopped", {})[code] = L.stamp(); L.save(team, s)
+def in_cooldown(team, code):
+    t = (L.load(team).get("stopped") or {}).get(code)
+    return bool(t) and L.now() - datetime.datetime.strptime(t, "%Y-%m-%d %H:%M").replace(tzinfo=L.TZ) < datetime.timedelta(hours=COOLDOWN_H)
 
 def market_open(code):
     q = L.quote(code); return bool(q and q["open_now"] and q["price"])
@@ -69,7 +76,8 @@ def run(team):
         if not market_open(code): continue
         q = L.quote(code); val = to_twd(code, q["price"]) * h["shares"]; pnl = (val / h["cost_twd"] - 1) * 100 if h["cost_twd"] else 0
         if R.get("stop_loss_pct") and pnl <= -R["stop_loss_pct"]:
-            try_trade(team, "sell", code, h["shares"], f"跌 {pnl:.1f}% 觸發停損 {R['stop_loss_pct']}%", log); continue
+            if try_trade(team, "sell", code, h["shares"], f"跌 {pnl:.1f}% 觸發停損 {R['stop_loss_pct']}%", log): mark_stopped(team, code)
+            continue
         if h.get("dip") and db.get("take_profit_pct") and pnl >= db["take_profit_pct"]:
             try_trade(team, "sell", code, h["shares"], f"撿便宜部位漲 {pnl:.1f}% 停利", log); continue
         if R.get("take_profit_pct") and pnl >= R["take_profit_pct"] and not h.get("tp_done"):
@@ -88,7 +96,7 @@ def run(team):
             px = to_twd(code, L.quote(code)["price"]); diff = (w - cur) * total; n = int(abs(diff) // px)
             if n * px < mt: continue
             if diff < 0: try_trade(team, "sell", code, n, f"比例 {cur:.0%} 高於目標 {w:.0%}，賣回目標", log)
-            elif not risk:
+            elif not risk and not in_cooldown(team, code):
                 s_now = L.load(team); cash = s_now["cash"]["TWD"] + s_now["cash"]["USD"] * fx / (1 + L.FXCOST)
                 n = min(n, int(max(0, cash - 21) // (px * 1.004)))   # 錢不夠就買買得起的（預留手續費）
                 if n * px >= mt: try_trade(team, "buy", code, n, f"比例 {cur:.0%} 低於目標 {w:.0%}，買回目標", log)
@@ -97,7 +105,7 @@ def run(team):
         s = L.load(team); n_dip = sum(1 for h in s["holdings"].values() if h.get("dip"))
         for code in db["watch"]:
             if n_dip >= db.get("max_positions", 2): break
-            if code in s["holdings"] or not market_open(code): continue
+            if code in s["holdings"] or not market_open(code) or in_cooldown(team, code): continue
             c = daily_closes(code, db.get("lookback_days", 5)); q = L.quote(code)
             if q.get("prev"): c = (c + [q["prev"]])[-db.get("lookback_days", 5):]   # 用即時報價的昨收補上（Yahoo 台股日線有時缺最近一天）
             if not c: continue

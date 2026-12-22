@@ -5,7 +5,7 @@
 ## 比賽怎麼運作
 - **18 隊**：3 種本金（3,000／30,000／300,000 元）× 5 種風格（衝衝隊=動能、存股隊=價值存股、撿便宜隊=短線撿便宜、分散隊=只買 ETF、自由隊=自己定規則），每組再加一隊「懶人隊」（開始那天台股開盤全買 0050 不動）。成績用**報酬率**比，每組跟自己的懶人隊比。
 - 3,000 元組 12/21 收盤是起跑線、12/22 開始；30,000 和 300,000 元組 12/22 收盤是起跑線、**12/23 09:00 開始**（state.json 的 `active_from`）。比賽到 **2027-01-05**（美股到台北時間 1/6 清晨收盤）。
-- **每小時交易**：GitHub Actions（`.github/workflows/bot.yml`）在台股、美股開盤時間每小時跑 `python3 bot.py all`，照每隊的 `players2/<隊>/rules.json` 自動交易，再 `python3 build_site.py` 更新網頁並 commit。**這一步不用 Claude，不花額度。**
+- **每小時交易**：GitHub Actions（`.github/workflows/bot.yml`）在台股、美股開盤時間每小時跑 `python3 bot.py all`，照每隊的 `players2/<隊>/rules.json` 自動交易，再 `python3 build_site.py` 更新網頁並 commit。排程每小時響兩次（23、53 分），第二次是備用，45 分鐘內跑過就跳過。停損賣掉的股票 18 小時內不會買回。**這一步不用 Claude，不花額度。**
 - **每天一次 AI 檢討**：每個交易日下午約 16:47（台北），每一隊各開一個彼此獨立的子助手（Agent 工具），用 `review_brief.txt` 當提示詞（把 {NAME}、{RULE}、{ID}、{NOW}、{CASH}、{START}、{EXTRA} 換掉；不要把其他隊的資訊放進提示詞）。選手看結果和新聞，用 `live2.py <隊> rules set '<JSON>'` 調整規則。之後 commit、push，然後用一則簡短日報告訴使用者。
 - 網頁：https://alex-seaotter.github.io/stock-sim/ （GitHub Pages，`docs/`）。
 - 報價：台股用證交所即時 API（mis.twse.com.tw，有限速，程式有共用快取和重試），美股、匯率用 Yahoo 財經。台股可買零股，手續費 0.1425%（最少 1 元）、賣出稅 0.3%（ETF 0.1%）；美股整股、手續費 0、換匯成本 0.3%；報價超過 30 分鐘沒更新就不准交易。
