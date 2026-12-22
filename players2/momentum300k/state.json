@@ -1,0 +1,72 @@
+{
+ "start": 300000,
+ "cash": {
+  "TWD": 300000.0,
+  "USD": 0.0
+ },
+ "holdings": {},
+ "trades": [],
+ "journal": [
+  {
+   "time": "2026-12-22 13:05",
+   "text": "第一天設定：用約80%資金押近期強勢的台美大型科技股（2330、0050、2382、GOOGL、AVGO、MSFT），美股佔約35%以分散台股單一市場風險。保留約20%現金給撿便宜與停損後再進場。嚴守跌6%停損、漲10%賣一半，再平衡帶設寬以減少交易成本。"
+  }
+ ],
+ "history": [
+  {
+   "time": "2026-12-22 13:30",
+   "value": 300000,
+   "bench": 300000
+  },
+  {
+   "time": "2026-12-22 13:04",
+   "value": 300000.0,
+   "bench": 300000.0
+  }
+ ],
+ "bench": {
+  "code": "0050",
+  "shares": 0,
+  "cash": 300000.0
+ },
+ "active_from": "2026-12-23 09:00",
+ "note": "300,000 元組：12/22 收盤是起跑線，12/23 09:00 開始交易；懶人隊在 12/23 台股開盤後第一次機器人執行時全部買 0050",
+ "rules_log": [
+  {
+   "time": "2026-12-22 13:05",
+   "rules": {
+    "targets": {
+     "2330": 0.2,
+     "0050": 0.15,
+     "2382": 0.1,
+     "GOOGL": 0.13,
+     "AVGO": 0.12,
+     "MSFT": 0.1
+    },
+    "rebalance_band": 0.08,
+    "stop_loss_pct": 6,
+    "take_profit_pct": 10,
+    "take_profit_sell_frac": 0.5,
+    "dip_buy": {
+     "watch": [
+      "NVDA",
+      "2454",
+      "TSM"
+     ],
+     "drop_pct": 7,
+     "lookback_days": 10,
+     "budget_twd": 15000,
+     "take_profit_pct": 8,
+     "max_positions": 2
+    },
+    "risk_off": {
+     "vix_above": 30,
+     "index_drop_20d_pct": 10,
+     "action": "no_new_buys"
+    },
+    "min_trade_twd": 3000,
+    "note": "動能組合：台股台積電/0050/廣達（近期走強）＋美股GOOGL/AVGO/MSFT（近兩週強於大盤），約八成持股、兩成現金；跌6%停損、漲10%賣一半；寬鬆再平衡帶8%與最低交易3000元避免來回交易；NVDA/聯發科/TSM回檔7%小額撿便宜。"
+   }
+  }
+ ]
+}
