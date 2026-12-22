@@ -12,26 +12,12 @@
   "KO": 0.05,
   "PG": 0.05
  },
- "rebalance_band": 0.1,
- "dip_buy": {
-  "watch": [
-   "0056",
-   "00878",
-   "2886",
-   "SCHD",
-   "KO"
-  ],
-  "drop_pct": 6,
-  "lookback_days": 10,
-  "budget_twd": 6000,
-  "take_profit_pct": 10,
-  "max_positions": 2
- },
+ "rebalance_band": 0.04,
  "risk_off": {
   "vix_above": 35,
   "index_drop_20d_pct": 15,
   "action": "no_new_buys"
  },
- "min_trade_twd": 2000,
- "note": "存股：台股高股息ETF+金融/電信約60%，美股SCHD/VYM+JNJ/KO/PG約38%，留2%現金。不設停損停利、寬調整帶(10%)避免來回交易；只在大跌時小額撿便宜，極端恐慌時暫停買進但不賣。"
+ "min_trade_twd": 4000,
+ "note": "存股：台股高股息ETF+金融/電信60%，美股38%，現金2%。調整帶4%需小於最小目標5%，避免小部位可能永遠買不到；單筆至少4000元防止碎單。不設停損停利，也不做撿便宜（漲10%全賣與長抱衝突）。恐慌時只暫停買進。"
 }

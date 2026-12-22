@@ -9,20 +9,20 @@
  "stop_loss_pct": 30,
  "dip_buy": {
   "watch": [
-   "0050",
-   "VOO"
+   "006208",
+   "SPY"
   ],
   "drop_pct": 6,
   "lookback_days": 10,
   "budget_twd": 15000,
   "take_profit_pct": 6,
-  "max_positions": 2
+  "max_positions": 1
  },
  "risk_off": {
   "vix_above": 35,
   "index_drop_20d_pct": 15,
   "action": "no_new_buys"
  },
- "min_trade_twd": 2000,
- "note": "分散ETF：台股55%(0050 45%+00878 10%)、美股37%(VOO 25%+QQQ 12%)、約8%現金給撿便宜。偏離超過6個百分點才再平衡，避免來回交易；停損放寬到30%只防極端崩盤；0050/VOO 10日內跌6%用1.5萬加碼；VIX>35或指數20日跌15%暫停買進。"
+ "min_trade_twd": 3000,
+ "note": "分散ETF：台股55%(0050 45%+00878 10%)、美股37%(VOO 25%+QQQ 12%)、約8%現金。偏離超過6個百分點才再平衡；停損30%只防極端崩盤。撿便宜改看006208/SPY（與核心0050/VOO同指數但不同代號），避免停利時連核心一起賣掉；10日內跌6%用1.5萬買，最多1筆，現金才夠用。VIX>35或台股20日跌15%暫停買進。"
 }
