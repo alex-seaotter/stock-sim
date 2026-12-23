@@ -24,7 +24,7 @@
    "cost_twd": 4935.31311438,
    "ccy": "USD",
    "name": "Vanguard Total World Stock Inde",
-   "last": 148.925
+   "last": 149.04
   }
  },
  "trades": [
@@ -160,6 +160,11 @@
   {
    "time": "2026-12-23 23:32",
    "value": 28947.23,
+   "bench": 29019.6
+  },
+  {
+   "time": "2026-12-24 00:33",
+   "value": 28950.73,
    "bench": 29019.6
   }
  ],

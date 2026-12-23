@@ -52,21 +52,21 @@
    "cost_twd": 12426.33638664,
    "ccy": "USD",
    "name": "Coca-Cola Company (The)",
-   "last": 93.865
+   "last": 93.65
   },
   "PG": {
    "shares": 2,
    "cost_twd": 11625.927498107998,
    "ccy": "USD",
    "name": "Procter & Gamble Company (The)",
-   "last": 175.525
+   "last": 175.21
   },
   "JNJ": {
    "shares": 2,
    "cost_twd": 16969.30520868,
    "ccy": "USD",
    "name": "Johnson & Johnson",
-   "last": 255.948
+   "last": 255.015
   },
   "VYM": {
    "shares": 5,
@@ -80,7 +80,7 @@
    "cost_twd": 35393.07017565,
    "ccy": "USD",
    "name": "Schwab US Dividend Equity ETF",
-   "last": 34.46
+   "last": 34.487
   }
  },
  "trades": [
@@ -324,6 +324,11 @@
   {
    "time": "2026-12-23 23:33",
    "value": 296535.93,
+   "bench": 290183.4
+  },
+  {
+   "time": "2026-12-24 00:33",
+   "value": 296446.7,
    "bench": 290183.4
   }
  ],
