@@ -1,32 +1,22 @@
 {
  "targets": {
-  "2330": 0.15,
-  "0050": 0.15,
-  "2382": 0.13,
-  "GOOGL": 0.13,
-  "AVGO": 0.14,
-  "META": 0.1
+  "META": 0.17,
+  "AMZN": 0.13,
+  "AVGO": 0.1,
+  "GOOGL": 0.1,
+  "2382": 0.085,
+  "0050": 0.085,
+  "2330": 0.07
  },
- "rebalance_band": 0.08,
+ "rebalance_band": 0.09,
  "stop_loss_pct": 6,
  "take_profit_pct": 10,
  "take_profit_sell_frac": 0.5,
- "dip_buy": {
-  "watch": [
-   "AMZN",
-   "TSM"
-  ],
-  "drop_pct": 7,
-  "lookback_days": 10,
-  "budget_twd": 15000,
-  "take_profit_pct": 8,
-  "max_positions": 1
- },
  "risk_off": {
   "vix_above": 30,
   "index_drop_20d_pct": 10,
   "action": "no_new_buys"
  },
  "min_trade_twd": 5000,
- "note": "動能組合約八成持股、兩成現金。MSFT近20日明顯落後SPY，換成較強的META；廣達逆勢強，加到13%；2330降到15%，讓漲10%賣一半後的缺口小於8%再平衡帶，避免賣完又買回。跌6%停損；撿便宜只看AMZN/TSM，最多一檔。"
+ "note": "今晚美股開盤建立META(約2股)、AMZN(約4股)、AVGO(約2股)、GOOGL(約3股)，減少半導體集中。台股三檔目標故意低於9%再平衡帶：現有部位續抱、不加碼，停損後也不會自動買回。跌6%停損、漲10%賣一半；取消撿便宜，不接下跌中的半導體。"
 }
