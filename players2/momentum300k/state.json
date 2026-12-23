@@ -1,7 +1,7 @@
 {
  "start": 300000,
  "cash": {
-  "TWD": 171524.35,
+  "TWD": 32143.350000000006,
   "USD": 0.0
  },
  "holdings": {
@@ -25,6 +25,34 @@
    "ccy": "TWD",
    "name": "元大台灣50",
    "last": 87.05
+  },
+  "AVGO": {
+   "shares": 2,
+   "cost_twd": 25717.223154744002,
+   "ccy": "USD",
+   "name": "Broadcom Inc.",
+   "last": 387.714
+  },
+  "GOOGL": {
+   "shares": 3,
+   "cost_twd": 28731.34267938,
+   "ccy": "USD",
+   "name": "Alphabet Inc.",
+   "last": 288.77
+  },
+  "AMZN": {
+   "shares": 4,
+   "cost_twd": 36080.020921824,
+   "ccy": "USD",
+   "name": "Amazon.com, Inc.",
+   "last": 271.972
+  },
+  "META": {
+   "shares": 2,
+   "cost_twd": 48849.68343816,
+   "ccy": "USD",
+   "name": "Meta Platforms, Inc.",
+   "last": 736.46
   }
  },
  "trades": [
@@ -66,6 +94,62 @@
    "quote_time": "12/23 09:03",
    "fee": 64,
    "tax": 0
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "side": "buy",
+   "code": "AVGO",
+   "name": "Broadcom Inc.",
+   "shares": 2,
+   "price": 387.714,
+   "ccy": "USD",
+   "reason": "[機器人] 比例 0% 低於目標 10%，買回目標",
+   "quote_time": "12/23 22:33",
+   "fx_twd": 25718,
+   "fee": 0,
+   "tax": 0
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "side": "buy",
+   "code": "GOOGL",
+   "name": "Alphabet Inc.",
+   "shares": 3,
+   "price": 288.77,
+   "ccy": "USD",
+   "reason": "[機器人] 比例 0% 低於目標 10%，買回目標",
+   "quote_time": "12/23 22:32",
+   "fx_twd": 28732,
+   "fee": 0,
+   "tax": 0
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "side": "buy",
+   "code": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "shares": 4,
+   "price": 271.972,
+   "ccy": "USD",
+   "reason": "[機器人] 比例 0% 低於目標 13%，買回目標",
+   "quote_time": "12/23 22:32",
+   "fx_twd": 36081,
+   "fee": 0,
+   "tax": 0
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "side": "buy",
+   "code": "META",
+   "name": "Meta Platforms, Inc.",
+   "shares": 2,
+   "price": 736.46,
+   "ccy": "USD",
+   "reason": "[機器人] 比例 0% 低於目標 17%，買回目標",
+   "quote_time": "12/23 22:32",
+   "fx_twd": 48850,
+   "fee": 0,
+   "tax": 0
   }
  ],
  "journal": [
@@ -84,6 +168,10 @@
   {
    "time": "2026-12-23 16:51",
    "text": "今天台股加權跌3.03%、0050跌3.76%，早盤買進的台積電-2.5%、0050 -3.0%，只有廣達+0.9%；總資產約297,403（-0.87%），因約六成是現金，仍領先懶人隊（-3.27%）。費半昨晚跌4.57%，所以把AVGO由14%降到10%，加入轉強的AMZN 13%，META提高到17%，GOOGL降到10%。台股目標調低到再平衡帶以下，續抱但停損後不自動買回，也取消撿便宜。沒有查到能確認12/22～23下跌原因的新聞，調整只依據價格走勢。"
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "text": "[機器人] 買 AVGO 2 股：比例 0% 低於目標 10%，買回目標；買 GOOGL 3 股：比例 0% 低於目標 10%，買回目標；買 AMZN 4 股：比例 0% 低於目標 13%，買回目標；買 META 2 股：比例 0% 低於目標 17%，買回目標"
   }
  ],
  "history": [
@@ -145,6 +233,11 @@
   {
    "time": "2026-12-23 16:54",
    "value": 297403.4,
+   "bench": 290183.4
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "value": 296566.9,
    "bench": 290183.4
   }
  ],

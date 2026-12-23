@@ -1,7 +1,7 @@
 {
  "start": 300000,
  "cash": {
-  "TWD": 119973.63999999998,
+  "TWD": 17194.639999999985,
   "USD": 0.0
  },
  "holdings": {
@@ -46,6 +46,41 @@
    "ccy": "TWD",
    "name": "國泰永續高股息",
    "last": 27.45
+  },
+  "KO": {
+   "shares": 4,
+   "cost_twd": 12426.33638664,
+   "ccy": "USD",
+   "name": "Coca-Cola Company (The)",
+   "last": 93.67
+  },
+  "PG": {
+   "shares": 2,
+   "cost_twd": 11625.927498107998,
+   "ccy": "USD",
+   "name": "Procter & Gamble Company (The)",
+   "last": 175.273
+  },
+  "JNJ": {
+   "shares": 2,
+   "cost_twd": 16969.30520868,
+   "ccy": "USD",
+   "name": "Johnson & Johnson",
+   "last": 255.83
+  },
+  "VYM": {
+   "shares": 5,
+   "cost_twd": 26361.3576303,
+   "ccy": "USD",
+   "name": "Vanguard High Dividend Yield ET",
+   "last": 158.97
+  },
+  "SCHD": {
+   "shares": 31,
+   "cost_twd": 35393.07017565,
+   "ccy": "USD",
+   "name": "Schwab US Dividend Equity ETF",
+   "last": 34.425
   }
  },
  "trades": [
@@ -126,6 +161,76 @@
    "quote_time": "12/23 09:03",
    "fee": 64,
    "tax": 0
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "side": "buy",
+   "code": "KO",
+   "name": "Coca-Cola Company (The)",
+   "shares": 4,
+   "price": 93.67,
+   "ccy": "USD",
+   "reason": "[機器人] 比例 0% 低於目標 5%，買回目標",
+   "quote_time": "12/23 22:33",
+   "fx_twd": 12427,
+   "fee": 0,
+   "tax": 0
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "side": "buy",
+   "code": "PG",
+   "name": "Procter & Gamble Company (The)",
+   "shares": 2,
+   "price": 175.273,
+   "ccy": "USD",
+   "reason": "[機器人] 比例 0% 低於目標 5%，買回目標",
+   "quote_time": "12/23 22:33",
+   "fx_twd": 11626,
+   "fee": 0,
+   "tax": 0
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "side": "buy",
+   "code": "JNJ",
+   "name": "Johnson & Johnson",
+   "shares": 2,
+   "price": 255.83,
+   "ccy": "USD",
+   "reason": "[機器人] 比例 0% 低於目標 6%，買回目標",
+   "quote_time": "12/23 22:32",
+   "fx_twd": 16970,
+   "fee": 0,
+   "tax": 0
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "side": "buy",
+   "code": "VYM",
+   "name": "Vanguard High Dividend Yield ET",
+   "shares": 5,
+   "price": 158.97,
+   "ccy": "USD",
+   "reason": "[機器人] 比例 0% 低於目標 10%，買回目標",
+   "quote_time": "12/23 22:32",
+   "fx_twd": 26362,
+   "fee": 0,
+   "tax": 0
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "side": "buy",
+   "code": "SCHD",
+   "name": "Schwab US Dividend Equity ETF",
+   "shares": 31,
+   "price": 34.425,
+   "ccy": "USD",
+   "reason": "[機器人] 比例 0% 低於目標 12%，買回目標",
+   "quote_time": "12/23 22:32",
+   "fx_twd": 35394,
+   "fee": 0,
+   "tax": 0
   }
  ],
  "journal": [
@@ -144,6 +249,10 @@
   {
    "time": "2026-12-23 16:52",
    "text": "12/23 檢討：比賽第一天台股加權跌3.03%、0050跌3.76%，機器人早盤買齊6檔台股；總資產約297,000（-1.00%），懶人隊290,183（-3.27%），領先主要是因為還有約四成現金沒進場，加上高股息股跌得較少。規則不改：持股符合存股風格，跌幅離恐慌門檻還遠，頻繁換股只會多付手續費。今晚美股開盤後機器人應買進SCHD、VYM、JNJ、KO、PG共38%，明天要確認5檔都有成交。查過新聞，沒找到今天大跌的確切原因。"
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "text": "[機器人] 買 KO 4 股：比例 0% 低於目標 5%，買回目標；買 PG 2 股：比例 0% 低於目標 5%，買回目標；買 JNJ 2 股：比例 0% 低於目標 6%，買回目標；買 VYM 5 股：比例 0% 低於目標 10%，買回目標；買 SCHD 31 股：比例 0% 低於目標 12%，買回目標"
   }
  ],
  "history": [
@@ -205,6 +314,11 @@
   {
    "time": "2026-12-23 16:54",
    "value": 297000.08,
+   "bench": 290183.4
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "value": 296382.27,
    "bench": 290183.4
   }
  ],

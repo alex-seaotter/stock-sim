@@ -1,7 +1,7 @@
 {
  "start": 300000,
  "cash": {
-  "TWD": 134198.3,
+  "TWD": 44657.29999999999,
   "USD": 0.0
  },
  "holdings": {
@@ -26,6 +26,34 @@
    "name": "聯發科",
    "dip": true,
    "last": 3510.0
+  },
+  "GOOGL": {
+   "shares": 1,
+   "cost_twd": 9577.114226459998,
+   "ccy": "USD",
+   "name": "Alphabet Inc.",
+   "last": 288.77
+  },
+  "NVDA": {
+   "shares": 3,
+   "cost_twd": 13397.57921007,
+   "ccy": "USD",
+   "name": "NVIDIA Corporation",
+   "last": 134.655
+  },
+  "QQQ": {
+   "shares": 2,
+   "cost_twd": 44348.5027656,
+   "ccy": "USD",
+   "name": "Invesco QQQ Trust, Series 1",
+   "last": 668.6
+  },
+  "VOO": {
+   "shares": 1,
+   "cost_twd": 22215.940036685995,
+   "ccy": "USD",
+   "name": "Vanguard S&P 500 ETF",
+   "last": 669.857
   }
  },
  "trades": [
@@ -67,6 +95,62 @@
    "quote_time": "12/23 12:02",
    "fee": 10,
    "tax": 0
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "side": "buy",
+   "code": "GOOGL",
+   "name": "Alphabet Inc.",
+   "shares": 1,
+   "price": 288.77,
+   "ccy": "USD",
+   "reason": "[機器人] 比例 0% 低於目標 5%，買回目標",
+   "quote_time": "12/23 22:32",
+   "fx_twd": 9578,
+   "fee": 0,
+   "tax": 0
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "side": "buy",
+   "code": "NVDA",
+   "name": "NVIDIA Corporation",
+   "shares": 3,
+   "price": 134.655,
+   "ccy": "USD",
+   "reason": "[機器人] 比例 0% 低於目標 5%，買回目標",
+   "quote_time": "12/23 22:32",
+   "fx_twd": 13398,
+   "fee": 0,
+   "tax": 0
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "side": "buy",
+   "code": "QQQ",
+   "name": "Invesco QQQ Trust, Series 1",
+   "shares": 2,
+   "price": 668.6,
+   "ccy": "USD",
+   "reason": "[機器人] 比例 0% 低於目標 15%，買回目標",
+   "quote_time": "12/23 22:33",
+   "fx_twd": 44349,
+   "fee": 0,
+   "tax": 0
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "side": "buy",
+   "code": "VOO",
+   "name": "Vanguard S&P 500 ETF",
+   "shares": 1,
+   "price": 669.857,
+   "ccy": "USD",
+   "reason": "[機器人] 比例 0% 低於目標 15%，買回目標",
+   "quote_time": "12/23 22:33",
+   "fx_twd": 22216,
+   "fee": 0,
+   "tax": 0
   }
  ],
  "journal": [
@@ -89,6 +173,10 @@
   {
    "time": "2026-12-23 16:51",
    "text": "12/23檢討：開賽第一天台股大跌3.03%、0050跌3.76%，機器人早上買進0050與台積電、中午撿了2股聯發科，總資產294,845（-1.72%），領先懶人隊（-3.27%）約1.5個百分點，主要是因為美股部位還沒買、留有45%現金，不算選股厲害。規則今天不改：今晚美股開盤機器人應會照目標買QQQ、VOO、GOOGL、NVDA，之後現金約剩7～8%，若台股反彈領先可能縮小。沒查到今天大跌原因的可靠報導；費半前一晚跌4.57%，晶片是最大風險，但核心已跟懶人隊同向且美股分散，不為單日下跌追著改。"
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "text": "[機器人] 買 GOOGL 1 股：比例 0% 低於目標 5%，買回目標；買 NVDA 3 股：比例 0% 低於目標 5%，買回目標；買 QQQ 2 股：比例 0% 低於目標 15%，買回目標；買 VOO 1 股：比例 0% 低於目標 15%，買回目標"
   }
  ],
  "history": [
@@ -150,6 +238,11 @@
   {
    "time": "2026-12-23 16:54",
    "value": 294845.2,
+   "bench": 290183.4
+  },
+  {
+   "time": "2026-12-23 22:33",
+   "value": 294307.71,
    "bench": 290183.4
   }
  ],
