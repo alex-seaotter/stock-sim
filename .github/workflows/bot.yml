@@ -32,7 +32,10 @@ jobs:
           if [ "${{ github.event_name == 'schedule' || inputs.auto == '1' }}" = "true" ] && [ $(( $(date +%s) - last )) -lt 2700 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "45 分鐘內跑過了，這次跳過"; fi
       - name: 跑機器人
         if: steps.end.outputs.over != '1' && steps.end.outputs.skip != '1'
-        run: python3 bot.py all && date +%s > players2/last_run.txt
+        run: |
+          t=$((10#$(TZ=Asia/Taipei date +%H%M)))   # 只有開盤時跑的才算「跑過」，免得開盤前遲到的排程害開盤那次被跳過
+          python3 bot.py all
+          if { [ $t -ge 900 ] && [ $t -le 1330 ]; } || [ $t -ge 2230 ] || [ $t -lt 500 ]; then date +%s > players2/last_run.txt; fi
       - name: 更新網頁
         if: steps.end.outputs.skip != '1'
         run: python3 build_site.py
