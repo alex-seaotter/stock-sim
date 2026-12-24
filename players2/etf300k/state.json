@@ -24,14 +24,14 @@
    "cost_twd": 22174.2513828,
    "ccy": "USD",
    "name": "Invesco QQQ Trust, Series 1",
-   "last": 680.565
+   "last": 682.58
   },
   "VOO": {
    "shares": 4,
    "cost_twd": 88863.76014674398,
    "ccy": "USD",
    "name": "Vanguard S&P 500 ETF",
-   "last": 677.76
+   "last": 680.2
   }
  },
  "trades": [
@@ -250,6 +250,11 @@
   {
    "time": "2026-12-24 22:33",
    "value": 298994.43,
+   "bench": 297515.6
+  },
+  {
+   "time": "2026-12-24 23:33",
+   "value": 299354.47,
    "bench": 297515.6
   }
  ],
