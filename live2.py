@@ -30,6 +30,18 @@ def chart(s, rng="1d", itv="5m"):
         try: return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20))["chart"]["result"][0]
         except Exception: time.sleep(2)
     return None
+def daily(code, rng="3mo"):
+    """每日收盤 [(日期, 收盤)]。Yahoo 日線有時缺幾天，缺的用 30 分鐘線當天最後一筆補上。"""
+    r = chart(sym(code), rng, "1d")
+    if not r: return []
+    day = lambda ts: datetime.datetime.fromtimestamp(ts + r["meta"].get("gmtoffset", 28800), datetime.timezone.utc).strftime("%Y-%m-%d")
+    out = {day(ts): c for ts, c in zip(r.get("timestamp") or [], r["indicators"]["quote"][0]["close"])}
+    if any(c is None for c in list(out.values())[-20:]):
+        m = chart(sym(code), "1mo", "30m")
+        if m:
+            for ts, c in zip(m.get("timestamp") or [], m["indicators"]["quote"][0]["close"]):
+                if c and day(ts) in out and (out[day(ts)] is None or isinstance(out[day(ts)], tuple)): out[day(ts)] = (c,)
+    return [(d, c[0] if isinstance(c, tuple) else c) for d, c in out.items() if c]
 def _num(x):
     try: return float(x)
     except Exception: return None
@@ -92,6 +104,10 @@ def quote(code):
          "prev": m.get("chartPreviousClose") or m.get("previousClose"), "ccy": m.get("currency"),
          "time": datetime.datetime.fromtimestamp(m.get("regularMarketTime", 0), TZ).strftime("%m/%d %H:%M"), "open_now": opn,
          "high": m.get("regularMarketDayHigh"), "low": m.get("regularMarketDayLow")}
+    if code.startswith("^"):   # 指數的 chartPreviousClose 有時停在前兩天，改用日線的前一個交易日收盤
+        d0 = datetime.datetime.fromtimestamp(m.get("regularMarketTime", 0) + m.get("gmtoffset", 0), datetime.timezone.utc).strftime("%Y-%m-%d")
+        ds = [c for d, c in daily(code, "1mo") if d < d0]
+        if ds: q["prev"] = ds[-1]
     _q[code] = q; return q
 def usdtwd(): q = quote("TWD=X"); return q["price"]
 def fee(a): return max(1, math.floor(a * FEE))
@@ -225,9 +241,7 @@ if __name__ == "__main__":
             print(open(rp).read() if os.path.exists(rp) else "還沒有規則")
             import importlib.util as _u; sp = _u.spec_from_file_location("bot", os.path.join(D, "bot.py")); print(sp and open(os.path.join(D, "bot.py")).read().split('"""')[1])
     elif c == "history":
-        r = chart(sym(a[2]), "3mo", "1d"); q = r["indicators"]["quote"][0]
-        for i, ts in enumerate(r.get("timestamp") or []):
-            if q["close"][i]: print(datetime.datetime.fromtimestamp(ts, TZ).strftime("%Y-%m-%d"), "收", round(q["close"][i], 2))
+        for d, c1 in daily(a[2]): print(d, "收", round(c1, 2))
     elif c == "log":
         s = load(team); n = int(a[2]) if len(a) > 2 else 20
         for t in s["trades"][-n:]: print(t["time"], t["side"], t["code"], t["shares"], "@", t["price"], t.get("reason", ""))

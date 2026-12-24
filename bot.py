@@ -20,13 +20,8 @@ spec = importlib.util.spec_from_file_location("live2", os.path.join(D, "live2.py
 TEAMS = list(json.load(open(os.path.join(D, "players", "players.json"))))
 
 def daily_closes(code, days=30):
-    r = L.chart(L.sym(code), "3mo", "1d")
-    if not r: return []
-    q = r["indicators"]["quote"][0]; out = []
-    for i, ts in enumerate(r.get("timestamp") or []):
-        d = datetime.datetime.fromtimestamp(ts, L.TZ).strftime("%Y-%m-%d")
-        if d < L.now().strftime("%Y-%m-%d") and q["close"][i]: out.append(q["close"][i])
-    return out[-days:]
+    today = L.now().strftime("%Y-%m-%d")
+    return [c for d, c in L.daily(code) if d < today][-days:]
 
 def try_trade(team, side, code, n, reason, log):
     if n <= 0: return False
