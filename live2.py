@@ -41,12 +41,15 @@ def _cache_load():
 def _cache_save(entries):
     c = _cache_load(); c.update(entries)
     tmp = CACHE + f".{os.getpid()}"; json.dump(c, open(tmp, "w"), ensure_ascii=False); os.replace(tmp, CACHE)
+_tw_down = 0   # 證交所整批都沒回應的時間；之後 2 分鐘內直接用 Yahoo，免得每檔都重試、拖到整次逾時
 def tw_batch(codes):
+    global _tw_down
     """證交所即時報價：先用 1 分鐘內的共用快取；其他的一次查完（上市 tse，找不到再試上櫃 otc）；被擋就等一下再試。"""
     cache = _cache_load()
     for c in codes:
         if c in cache and c not in _q: _q[c] = {k: v for k, v in cache[c].items() if k != "_at"}
     need = [c for c in codes if c not in _q]; got = {}
+    if time.time() - _tw_down < 120: return
     for ex in ("tse", "otc"):
         if not need: break
         url = "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?json=1&delay=0&ex_ch=" + urllib.parse.quote("|".join(f"{ex}_{c}.tw" for c in need))
@@ -57,7 +60,8 @@ def tw_batch(codes):
                 if txt.lstrip().startswith("{"): d = json.loads(txt); break
             except Exception: pass
             time.sleep(2 + 2 * t)
-        for x in (d or {}).get("msgArray", []):
+        if d is None: _tw_down = time.time(); break
+        for x in d.get("msgArray", []):
             c = x.get("c"); last = _num(x.get("z")) or _num((x.get("trade") or {}).get("z"))
             a1 = _num((x.get("a") or "").split("_")[0]); b1 = _num((x.get("b") or "").split("_")[0])
             if not last and a1 and b1: last = round((a1 + b1) / 2, 2)
