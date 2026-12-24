@@ -10,7 +10,7 @@
    "cost_twd": 90046.95000000001,
    "ccy": "TWD",
    "name": "元大台灣50",
-   "last": 87.05
+   "last": 87.7
   },
   "2345": {
    "shares": 19,
@@ -18,7 +18,7 @@
    "ccy": "TWD",
    "name": "智邦",
    "dip": true,
-   "last": 1495.0
+   "last": 1537.5
   },
   "2308": {
    "shares": 29,
@@ -26,7 +26,7 @@
    "ccy": "TWD",
    "name": "台達電",
    "dip": true,
-   "last": 990.0
+   "last": 1027.5
   },
   "3711": {
    "shares": 58,
@@ -34,7 +34,7 @@
    "ccy": "TWD",
    "name": "日月光投控",
    "dip": true,
-   "last": 496.5
+   "last": 519.0
   },
   "6669": {
    "shares": 19,
@@ -42,7 +42,7 @@
    "ccy": "TWD",
    "name": "緯穎",
    "dip": true,
-   "last": 1545.0
+   "last": 1565.0
   },
   "2454": {
    "shares": 8,
@@ -50,14 +50,14 @@
    "ccy": "TWD",
    "name": "聯發科",
    "dip": true,
-   "last": 3510.0
+   "last": 3552.5
   },
   "SPY": {
    "shares": 1,
    "cost_twd": 24157.86187518,
    "ccy": "USD",
    "name": "State Street SPDR S&P 500 ETF T",
-   "last": 732.865
+   "last": 734.44
   }
  },
  "trades": [
@@ -274,6 +274,11 @@
    "time": "2026-12-24 04:00",
    "value": 292777.76,
    "bench": 290183.4
+  },
+  {
+   "time": "2026-12-24 08:31",
+   "value": 297380.23,
+   "bench": 292349.05
   }
  ],
  "bench": {

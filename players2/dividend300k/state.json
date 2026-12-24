@@ -10,77 +10,77 @@
    "cost_twd": 15003.0,
    "ccy": "TWD",
    "name": "第一金",
-   "last": 32.65
+   "last": 32.33
   },
   "2412": {
    "shares": 121,
    "cost_twd": 20901.5,
    "ccy": "TWD",
    "name": "中華電",
-   "last": 169.5
+   "last": 169.75
   },
   "2886": {
    "shares": 568,
    "cost_twd": 24003.600000000002,
    "ccy": "TWD",
    "name": "兆豐金",
-   "last": 42.7
+   "last": 43.05
   },
   "00919": {
    "shares": 1146,
    "cost_twd": 30021.36,
    "ccy": "TWD",
    "name": "群益台灣精選高息",
-   "last": 25.87
+   "last": 25.94
   },
   "0056": {
    "shares": 996,
    "cost_twd": 45033.4,
    "ccy": "TWD",
    "name": "元大高股息",
-   "last": 44.32
+   "last": 44.52
   },
   "00878": {
    "shares": 1610,
    "cost_twd": 45063.5,
    "ccy": "TWD",
    "name": "國泰永續高股息",
-   "last": 27.45
+   "last": 27.6
   },
   "KO": {
    "shares": 4,
    "cost_twd": 12426.33638664,
    "ccy": "USD",
    "name": "Coca-Cola Company (The)",
-   "last": 93.482
+   "last": 93.59
   },
   "PG": {
    "shares": 2,
    "cost_twd": 11625.927498107998,
    "ccy": "USD",
    "name": "Procter & Gamble Company (The)",
-   "last": 175.04
+   "last": 175.13
   },
   "JNJ": {
    "shares": 2,
    "cost_twd": 16969.30520868,
    "ccy": "USD",
    "name": "Johnson & Johnson",
-   "last": 255.59
+   "last": 256.17
   },
   "VYM": {
    "shares": 5,
    "cost_twd": 26361.3576303,
    "ccy": "USD",
    "name": "Vanguard High Dividend Yield ET",
-   "last": 159.645
+   "last": 159.98
   },
   "SCHD": {
    "shares": 31,
    "cost_twd": 35393.07017565,
    "ccy": "USD",
    "name": "Schwab US Dividend Equity ETF",
-   "last": 34.455
+   "last": 34.51
   }
  },
  "trades": [
@@ -345,6 +345,11 @@
    "time": "2026-12-24 04:00",
    "value": 296452.75,
    "bench": 290183.4
+  },
+  {
+   "time": "2026-12-24 08:31",
+   "value": 297206.67,
+   "bench": 292349.05
   }
  ],
  "bench": {

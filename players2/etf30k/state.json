@@ -10,28 +10,28 @@
    "cost_twd": 2983.9,
    "ccy": "TWD",
    "name": "元大高股息",
-   "last": 44.32
+   "last": 44.52
   },
   "00878": {
    "shares": 161,
    "cost_twd": 4505.95,
    "ccy": "TWD",
    "name": "國泰永續高股息",
-   "last": 27.45
+   "last": 27.6
   },
   "0050": {
    "shares": 167,
    "cost_twd": 14992.550000000001,
    "ccy": "TWD",
    "name": "元大台灣50",
-   "last": 87.05
+   "last": 87.7
   },
   "SCHB": {
    "shares": 4,
    "cost_twd": 3723.6557706479994,
    "ccy": "USD",
    "name": "Schwab U.S. Broad Market ETF",
-   "last": 28.235
+   "last": 28.29
   }
  },
  "trades": [
@@ -201,6 +201,11 @@
    "time": "2026-12-24 04:00",
    "value": 29348.23,
    "bench": 29019.6
+  },
+  {
+   "time": "2026-12-24 08:31",
+   "value": 29500.7,
+   "bench": 29236.7
   }
  ],
  "bench": {

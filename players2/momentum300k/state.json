@@ -10,49 +10,49 @@
    "cost_twd": 39019.0,
    "ccy": "TWD",
    "name": "廣達",
-   "last": 289.5
+   "last": 290.5
   },
   "2330": {
    "shares": 21,
    "cost_twd": 44478.0,
    "ccy": "TWD",
    "name": "台積電",
-   "last": 2065.0
+   "last": 2080.0
   },
   "0050": {
    "shares": 501,
    "cost_twd": 44978.65,
    "ccy": "TWD",
    "name": "元大台灣50",
-   "last": 87.05
+   "last": 87.7
   },
   "AVGO": {
    "shares": 2,
    "cost_twd": 25717.223154744002,
    "ccy": "USD",
    "name": "Broadcom Inc.",
-   "last": 396.73
+   "last": 399.65
   },
   "GOOGL": {
    "shares": 3,
    "cost_twd": 28731.34267938,
    "ccy": "USD",
    "name": "Alphabet Inc.",
-   "last": 289.22
+   "last": 289.42
   },
   "AMZN": {
    "shares": 4,
    "cost_twd": 36080.020921824,
    "ccy": "USD",
    "name": "Amazon.com, Inc.",
-   "last": 272.56
+   "last": 273.24
   },
   "META": {
    "shares": 2,
    "cost_twd": 48849.68343816,
    "ccy": "USD",
    "name": "Meta Platforms, Inc.",
-   "last": 730.45
+   "last": 730.22
   }
  },
  "trades": [
@@ -264,6 +264,11 @@
    "time": "2026-12-24 04:00",
    "value": 296866.14,
    "bench": 290183.4
+  },
+  {
+   "time": "2026-12-24 08:31",
+   "value": 297902.31,
+   "bench": 292349.05
   }
  ],
  "bench": {

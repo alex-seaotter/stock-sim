@@ -10,21 +10,21 @@
    "cost_twd": 5164.0,
    "ccy": "TWD",
    "name": "廣達",
-   "last": 289.5
+   "last": 290.5
   },
   "0050": {
    "shares": 110,
    "cost_twd": 9875.5,
    "ccy": "TWD",
    "name": "元大台灣50",
-   "last": 87.05
+   "last": 87.7
   },
   "GOOGL": {
    "shares": 1,
    "cost_twd": 9577.114226459998,
    "ccy": "USD",
    "name": "Alphabet Inc.",
-   "last": 289.22
+   "last": 289.42
   }
  },
  "trades": [
@@ -185,6 +185,11 @@
    "time": "2026-12-24 04:00",
    "value": 29658.22,
    "bench": 29019.6
+  },
+  {
+   "time": "2026-12-24 08:31",
+   "value": 29752.58,
+   "bench": 29236.7
   }
  ],
  "bench": {

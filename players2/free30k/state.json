@@ -10,21 +10,21 @@
    "cost_twd": 7197.6,
    "ccy": "TWD",
    "name": "元大台灣50正2",
-   "last": 22.3
+   "last": 22.94
   },
   "0050": {
    "shares": 187,
    "cost_twd": 16787.55,
    "ccy": "TWD",
    "name": "元大台灣50",
-   "last": 87.05
+   "last": 87.7
   },
   "VT": {
    "shares": 1,
    "cost_twd": 4935.31311438,
    "ccy": "USD",
    "name": "Vanguard Total World Stock Inde",
-   "last": 149.59
+   "last": 149.89
   }
  },
  "trades": [
@@ -181,6 +181,11 @@
    "time": "2026-12-24 04:00",
    "value": 28968.56,
    "bench": 29019.6
+  },
+  {
+   "time": "2026-12-24 08:31",
+   "value": 29292.38,
+   "bench": 29236.7
   }
  ],
  "bench": {
