@@ -32,28 +32,28 @@
    "cost_twd": 9577.114226459998,
    "ccy": "USD",
    "name": "Alphabet Inc.",
-   "last": 292.97
+   "last": 292.49
   },
   "NVDA": {
    "shares": 3,
    "cost_twd": 13397.57921007,
    "ccy": "USD",
    "name": "NVIDIA Corporation",
-   "last": 143.535
+   "last": 142.187
   },
   "QQQ": {
    "shares": 2,
    "cost_twd": 44348.5027656,
    "ccy": "USD",
    "name": "Invesco QQQ Trust, Series 1",
-   "last": 683.07
+   "last": 681.43
   },
   "VOO": {
    "shares": 2,
    "cost_twd": 44636.202204365996,
    "ccy": "USD",
    "name": "Vanguard S&P 500 ETF",
-   "last": 680.71
+   "last": 680.3
   }
  },
  "trades": [
@@ -345,6 +345,11 @@
   {
    "time": "2026-12-25 00:33",
    "value": 300268.69,
+   "bench": 297515.6
+  },
+  {
+   "time": "2026-12-25 01:33",
+   "value": 300026.37,
    "bench": 297515.6
   }
  ],
