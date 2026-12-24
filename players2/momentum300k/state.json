@@ -31,28 +31,28 @@
    "cost_twd": 25717.223154744002,
    "ccy": "USD",
    "name": "Broadcom Inc.",
-   "last": 399.93
+   "last": 398.38
   },
   "GOOGL": {
    "shares": 3,
    "cost_twd": 28731.34267938,
    "ccy": "USD",
    "name": "Alphabet Inc.",
-   "last": 292.49
+   "last": 292.91
   },
   "AMZN": {
    "shares": 4,
    "cost_twd": 36080.020921824,
    "ccy": "USD",
    "name": "Amazon.com, Inc.",
-   "last": 273.41
+   "last": 274.21
   },
   "META": {
    "shares": 2,
    "cost_twd": 48849.68343816,
    "ccy": "USD",
    "name": "Meta Platforms, Inc.",
-   "last": 736.02
+   "last": 736.89
   }
  },
  "trades": [
@@ -327,6 +327,11 @@
   {
    "time": "2026-12-25 01:33",
    "value": 300689.42,
+   "bench": 297515.6
+  },
+  {
+   "time": "2026-12-25 02:33",
+   "value": 300778.66,
    "bench": 297515.6
   }
  ],
