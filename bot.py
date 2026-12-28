@@ -30,7 +30,7 @@ def try_trade(team, side, code, n, reason, log):
     except SystemExit as e:
         log.append(f"沒成交 {side} {code} {n}：{e}"); return False
 
-COOLDOWN_H = 18   # 停損賣掉後，這麼多小時內不買回（剛好擋住同一個交易時段，台股、美股下一個交易日又能買）
+COOLDOWN_H = 18   # 停損或撿便宜停利賣掉後，這麼多小時內不買回（剛好擋住同一個交易時段，台股、美股下一個交易日又能買）
 def mark_stopped(team, code):
     s = L.load(team); s.setdefault("stopped", {})[code] = L.stamp(); L.save(team, s)
 def in_cooldown(team, code):
@@ -74,7 +74,8 @@ def run(team):
             if try_trade(team, "sell", code, h["shares"], f"跌 {pnl:.1f}% 觸發停損 {R['stop_loss_pct']}%", log): mark_stopped(team, code)
             continue
         if h.get("dip") and db.get("take_profit_pct") and pnl >= db["take_profit_pct"]:
-            try_trade(team, "sell", code, h["shares"], f"撿便宜部位漲 {pnl:.1f}% 停利", log); continue
+            if try_trade(team, "sell", code, h["shares"], f"撿便宜部位漲 {pnl:.1f}% 停利", log): mark_stopped(team, code)   # 停利後同樣先冷卻，免得同一分鐘又買回
+            continue
         if R.get("take_profit_pct") and pnl >= R["take_profit_pct"] and not h.get("tp_done"):
             n = max(1, int(h["shares"] * R.get("take_profit_sell_frac", 0.5)))
             if try_trade(team, "sell", code, n, f"漲 {pnl:.1f}% 觸發停利，賣 {int(R.get('take_profit_sell_frac',0.5)*100)}%", log):
