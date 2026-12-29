@@ -26,11 +26,11 @@
    "AMZN",
    "MSFT"
   ],
-  "drop_pct": 10,
+  "drop_pct": 7,
   "lookback_days": 5,
   "budget_twd": 30000,
   "take_profit_pct": 5,
-  "max_positions": 6
+  "max_positions": 5
  },
  "risk_off": {
   "vix_above": 32,
@@ -38,5 +38,5 @@
   "action": "no_new_buys"
  },
  "min_trade_twd": 3000,
- "note": "底倉 0050 30% + SPY 15%。撿便宜 5 檔持有中，現金只夠再買 1 檔，跌 10% 才出手。比賽剩約一週，停利由 7% 降到 5%，先把反彈落袋；停損 12%，恐慌時停止新買。"
+ "note": "底倉 0050 30% + SPY 15%。已停利 3 檔、現金約 13 萬，撿便宜門檻由跌 10% 放寬到 7%，讓現金有機會再進場；最多 5 檔（目前 2 檔，最多再買 3 檔），避免全押同族群。漲 5% 停利、停損 12%，恐慌時停止新買。"
 }
