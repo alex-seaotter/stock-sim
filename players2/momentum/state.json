@@ -10,21 +10,21 @@
    "cost_twd": 909.0,
    "ccy": "TWD",
    "name": "鴻海",
-   "last": 225.5
+   "last": 224.0
   },
   "2382": {
    "shares": 3,
    "cost_twd": 857.5,
    "ccy": "TWD",
    "name": "廣達",
-   "last": 289.0
+   "last": 284.5
   },
   "3036": {
    "shares": 3,
    "cost_twd": 561.6,
    "ccy": "TWD",
    "name": "文曄",
-   "last": 207.0,
+   "last": 205.5,
    "tp_done": true
   }
  },
@@ -611,6 +611,11 @@
    "time": "2026-12-31 04:33",
    "value": 3094.5,
    "bench": 2975.6
+  },
+  {
+   "time": "2026-12-31 09:03",
+   "value": 3070.5,
+   "bench": 2937.2
   }
  ],
  "bench": {
