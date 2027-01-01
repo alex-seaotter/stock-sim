@@ -25,7 +25,7 @@
    "cost_twd": 24157.86187518,
    "ccy": "USD",
    "name": "State Street SPDR S&P 500 ETF T",
-   "last": 723.07
+   "last": 723.41
   },
   "META": {
    "shares": 1,
@@ -33,7 +33,7 @@
    "ccy": "USD",
    "name": "Meta Platforms, Inc.",
    "dip": true,
-   "last": 701.07
+   "last": 703.13
   }
  },
  "trades": [
@@ -736,6 +736,11 @@
   {
    "time": "2027-01-01 04:34",
    "value": 306697.08,
+   "bench": 303015.25
+  },
+  {
+   "time": "2027-01-01 09:57",
+   "value": 306773.48,
    "bench": 303015.25
   }
  ],
